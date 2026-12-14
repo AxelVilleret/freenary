@@ -1,5 +1,6 @@
 export { DashboardGrid } from "./ui/dashboard-widget";
 export { DashboardThumbnail } from "./ui/dashboard-thumbnail";
+export { NetWorthWidget } from "./ui/net-worth-widget";
 export { TransactionsWidget } from "./ui/transactions-widget";
 export { RangeToggle } from "./ui/range-toggle";
 export {

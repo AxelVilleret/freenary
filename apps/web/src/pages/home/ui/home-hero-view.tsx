@@ -69,7 +69,7 @@ const Amount = ({
   return (
     <p
       className={cn(
-        "text-5xl leading-none font-semibold tracking-tight tabular-nums md:text-6xl",
+        "animate-in fade-in slide-in-from-bottom-2 text-5xl leading-none font-semibold tracking-tight tabular-nums duration-300 md:text-6xl",
         struck &&
           "relative w-fit opacity-70 after:absolute after:inset-x-0 after:top-1/2 after:h-0.5 after:bg-current"
       )}

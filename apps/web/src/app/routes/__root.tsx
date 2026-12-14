@@ -1,5 +1,6 @@
 import { Toaster } from "@freenary/ui/components/sonner";
 import { UiLabelsProvider } from "@freenary/ui/lib/labels";
+import { ShapeProvider } from "@freenary/ui/lib/shape-context";
 import { SizeProvider } from "@freenary/ui/lib/size-context";
 import type { QueryClient } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
@@ -39,15 +40,17 @@ const RootDocument = () => (
     <body>
       <ThemeProvider
         attribute="class"
-        defaultTheme="system"
+        defaultTheme="dark"
         disableTransitionOnChange
         enableSystem
       >
-        <SizeProvider defaultSize="compact">
-          <UiLabelsProvider labels={uiLabels()}>
-            <Outlet />
-          </UiLabelsProvider>
-        </SizeProvider>
+        <ShapeProvider defaultShape="pill">
+          <SizeProvider defaultSize="compact">
+            <UiLabelsProvider labels={uiLabels()}>
+              <Outlet />
+            </UiLabelsProvider>
+          </SizeProvider>
+        </ShapeProvider>
         <Toaster containerAriaLabel={m.nav_notifications()} richColors />
       </ThemeProvider>
       <TanStackRouterDevtools position="bottom-left" />

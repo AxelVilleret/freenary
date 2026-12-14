@@ -6,7 +6,7 @@ import { m } from "@/paraglide/messages.js";
 import { orpc } from "@/shared/api";
 import { useNow } from "@/shared/lib/calendar-day";
 import { NoBankAccount } from "@/shared/ui/no-bank-account";
-import { TransactionsWidget } from "@/widgets/dashboard";
+import { NetWorthWidget, TransactionsWidget } from "@/widgets/dashboard";
 
 import { DashboardsStrip } from "./dashboards-strip";
 import { HomeAskForm } from "./home-ask-form";
@@ -18,6 +18,8 @@ import { HomeToCheckCta } from "./home-to-check-cta";
 import { HomeTrends } from "./home-trends";
 
 const RECENT_MONTHS = 3;
+
+const NET_WORTH_MONTHS = 12;
 
 export const HomePage = () => {
   const today = useNow().toPlainDate();
@@ -40,6 +42,7 @@ export const HomePage = () => {
       <h1 className="sr-only">{m.nav_home()}</h1>
       <HomeHero today={today} />
       <div className="flex flex-col gap-8 px-4 md:px-0">
+        <NetWorthWidget months={NET_WORTH_MONTHS} today={today} />
         <div className="flex flex-col gap-3">
           <HomeAskForm isStarting={isStarting} onAsk={startChat} />
           <HomeToCheckCta />

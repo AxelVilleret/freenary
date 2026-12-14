@@ -10,7 +10,6 @@ import { z } from "zod";
 
 import { m } from "@/paraglide/messages.js";
 import { getLocale } from "@/paraglide/runtime.js";
-import { CHART_COLOR_VARS } from "@/shared/lib/chart-colors";
 import { localDateOf } from "@/shared/lib/date-boundary";
 import { formatCurrency } from "@/shared/lib/format-currency";
 import { UnconvertedNote } from "@/shared/ui/unconverted-note";
@@ -48,7 +47,7 @@ interface BalanceRow extends Record<string, unknown> {
   label: string;
 }
 
-const LINE_COLOR = CHART_COLOR_VARS.pink;
+const LINE_COLOR = "var(--primary)";
 
 const AREA_FILL_OPACITY = 0.2;
 
@@ -118,7 +117,9 @@ const BalanceChart = ({
   return (
     <>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <HeadlineAmount>{formatCurrency(last, currency)}</HeadlineAmount>
+        <HeadlineAmount className="animate-in fade-in slide-in-from-bottom-2 text-4xl font-normal duration-300 md:text-5xl">
+          {formatCurrency(last, currency)}
+        </HeadlineAmount>
         <WidgetCaption tone={change >= 0 ? "positive" : "negative"}>
           {change >= 0
             ? m.widget_net_worth_up({ amount, count: months })

@@ -1,6 +1,7 @@
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import { settings } from "@freenary/instance-config";
 
+import { claudeCodeModel } from "./claude-code";
 import {
   currentTokens,
   defaultSubscriptionDeps,
@@ -53,6 +54,10 @@ export const parseAssistantSource = (
 };
 
 const serverModel = (): ResolvedAssistantModel | null => {
+  if (settings.AI_CLAUDE_CODE_MODEL !== undefined) {
+    return claudeCodeModel(settings.AI_CLAUDE_CODE_MODEL);
+  }
+
   if (!(settings.AI_BASE_URL && settings.AI_MODEL)) {
     return null;
   }

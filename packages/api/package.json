@@ -65,6 +65,7 @@
     "@orpc/server": "catalog:",
     "@orpc/zod": "catalog:",
     "ai": "^7.0.62",
+    "ai-sdk-provider-claude-code": "4.6.1",
     "better-auth": "catalog:",
     "date-holidays": "^3.39.2",
     "dotenv": "catalog:",

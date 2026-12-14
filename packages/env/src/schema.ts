@@ -39,6 +39,18 @@ export const serverEnvSchema = {
         "A value that is not a URL stops the start. Unset means the instance reports no server model.",
       section: "assistant",
     }),
+  AI_CLAUDE_CODE_MODEL: z
+    .string()
+    .optional()
+    .describe(
+      "The Claude Code model alias the server model runs on, through the Claude Code sign-in of the machine that runs the server."
+    )
+    .meta({
+      example: "sonnet",
+      onError:
+        "Unset keeps the endpoint of `AI_BASE_URL`. Set, it replaces that endpoint, and every user of the instance spends the Claude subscription signed in on the machine; keep it for an instance only you use.",
+      section: "assistant",
+    }),
   AI_MODEL: z
     .string()
     .optional()
